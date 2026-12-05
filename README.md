@@ -1,6 +1,20 @@
 # Real Estate Management System
 
-An Odoo 17 custom module for managing properties, owners, buildings, property sales, and the full lifecycle of a property record.
+A professional real estate management system built as a custom Odoo 17 module.
+
+## Tech Stack
+
+- Odoo 17
+- PostgreSQL 16
+- Docker & Docker Compose
+- Python, XML, QWeb Reports
+
+## Getting Started
+
+1. Clone this repository
+2. Put the real_estate folder inside your Odoo addons path, or in /mnt/extra-addons when you run Odoo with Docker
+3. Restart Odoo
+4. In Apps, update the apps list, then search for Real Estate and install it
 
 ## Overview
 
@@ -42,30 +56,23 @@ Property (Draft)
 → Closed
 → Change State Wizard to reopen a closed property
 
-## Technical Stack
-
-- Odoo 17
-- Python
-- XML
-- PostgreSQL
-- Odoo ORM
-- QWeb Reports
-- Docker
-
 ## Module Structure
 
-text
-addons/
-└── real_estate/
-    ├── controllers/
-    ├── data/
-    ├── i18n/
-    ├── models/
-    ├── report/
-    ├── security/
-    ├── static/
-    ├── tests/
-    ├── views/
-    ├── wizard/
-    ├── __init__.py
-    └── __manifest__.py
+```text
+.
+├── real_estate/
+│   ├── controllers/
+│   ├── data/
+│   ├── i18n/
+│   ├── models/
+│   ├── report/
+│   ├── security/
+│   ├── static/
+│   ├── tests/
+│   ├── views/
+│   ├── wizard/
+│   ├── __init__.py
+│   └── __manifest__.py
+├── .gitignore
+└── README.md
+```
