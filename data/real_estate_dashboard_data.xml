@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo noupdate="1">
+    <!-- Single dashboard record, so the menu opens a saved page instead of a
+         new record. One per company keeps the KPIs company specific. -->
+    <record id="dashboard_main" model="real_estate.dashboard">
+        <field name="name">Dashboard</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+</odoo>

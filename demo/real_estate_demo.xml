@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <data noupdate="1">
+    <record id="type_apartment" model="real_estate.property.type">
+        <field name="name">Apartment</field>
+        <field name="code">APT</field>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="type_villa" model="real_estate.property.type">
+        <field name="name">Villa</field>
+        <field name="code">VIL</field>
+        <field name="sequence" eval="20"/>
+    </record>
+    <record id="type_office" model="real_estate.property.type">
+        <field name="name">Office</field>
+        <field name="code">OFF</field>
+        <field name="sequence" eval="30"/>
+    </record>
+    <record id="type_land" model="real_estate.property.type">
+        <field name="name">Land</field>
+        <field name="code">LND</field>
+        <field name="sequence" eval="40"/>
+    </record>
+    <record id="tag_sea" model="real_estate.tag">
+        <field name="name">Sea view</field>
+        <field name="color" eval="4"/>
+    </record>
+    <record id="tag_furnished" model="real_estate.tag">
+        <field name="name">Furnished</field>
+        <field name="color" eval="2"/>
+    </record>
+    <record id="tag_new" model="real_estate.tag">
+        <field name="name">New build</field>
+        <field name="color" eval="5"/>
+    </record>
+    <record id="tag_garden" model="real_estate.tag">
+        <field name="name">Private garden</field>
+        <field name="color" eval="3"/>
+    </record>
+    <record id="tag_parking" model="real_estate.tag">
+        <field name="name">Parking</field>
+        <field name="color" eval="6"/>
+    </record>
+    <record id="tag_central" model="real_estate.tag">
+        <field name="name">City centre</field>
+        <field name="color" eval="1"/>
+    </record>
+    <record id="emp_sara" model="hr.employee">
+        <field name="name">Sara Mansour</field>
+        <field name="work_email">sara.mansour@example.com</field>
+        <field name="work_phone">+20 100 111 2233</field>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/agent_1.jpg"/>
+    </record>
+    <record id="agent_sara" model="real_estate.agent">
+        <field name="employee_id" ref="emp_sara"/>
+        <field name="color" eval="1"/>
+        <field name="commission_rate" eval="2.5"/>
+    </record>
+    <record id="emp_nour" model="hr.employee">
+        <field name="name">Nour Hassan</field>
+        <field name="work_email">nour.hassan@example.com</field>
+        <field name="work_phone">+20 100 444 5566</field>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/agent_2.jpg"/>
+    </record>
+    <record id="agent_nour" model="real_estate.agent">
+        <field name="employee_id" ref="emp_nour"/>
+        <field name="color" eval="2"/>
+        <field name="commission_rate" eval="2.0"/>
+    </record>
+    <record id="emp_amr" model="hr.employee">
+        <field name="name">Amr Khaled</field>
+        <field name="work_email">amr.khaled@example.com</field>
+        <field name="work_phone">+20 100 777 8899</field>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/agent_3.jpg"/>
+    </record>
+    <record id="agent_amr" model="real_estate.agent">
+        <field name="employee_id" ref="emp_amr"/>
+        <field name="color" eval="3"/>
+        <field name="commission_rate" eval="3.0"/>
+    </record>
+    <record id="partner_owner_1" model="res.partner">
+        <field name="name">Mona Farid</field>
+        <field name="phone">+20 122 300 1100</field>
+        <field name="email">mona.farid@example.com</field>
+        <field name="city">Alexandria</field>
+        <field name="is_company" eval="False"/>
+    </record>
+    <record id="owner_mona" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_1"/>
+    </record>
+    <record id="partner_owner_2" model="res.partner">
+        <field name="name">Hassan El Sayed</field>
+        <field name="phone">+20 122 300 2200</field>
+        <field name="email">hassan.elsayed@example.com</field>
+        <field name="city">Cairo</field>
+        <field name="is_company" eval="False"/>
+    </record>
+    <record id="owner_hassan" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_2"/>
+    </record>
+    <record id="partner_owner_3" model="res.partner">
+        <field name="name">Delta Properties</field>
+        <field name="phone">+20 122 300 3300</field>
+        <field name="email">office@deltaproperties.example.com</field>
+        <field name="city">Cairo</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="owner_delta" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_3"/>
+    </record>
+    <record id="partner_owner_4" model="res.partner">
+        <field name="name">Yasmin Adel</field>
+        <field name="phone">+20 122 300 4400</field>
+        <field name="email">yasmin.adel@example.com</field>
+        <field name="city">Alexandria</field>
+        <field name="is_company" eval="False"/>
+    </record>
+    <record id="owner_yasmin" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_4"/>
+    </record>
+    <record id="partner_owner_5" model="res.partner">
+        <field name="name">Karim Fahmy</field>
+        <field name="phone">+20 122 300 5500</field>
+        <field name="email">karim.fahmy@example.com</field>
+        <field name="city">Giza</field>
+        <field name="is_company" eval="False"/>
+    </record>
+    <record id="owner_karim" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_5"/>
+    </record>
+    <record id="partner_owner_6" model="res.partner">
+        <field name="name">Nile Homes</field>
+        <field name="phone">+20 122 300 6600</field>
+        <field name="email">hello@nilehomes.example.com</field>
+        <field name="city">Alexandria</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="owner_nile" model="real_estate.owner">
+        <field name="partner_id" ref="partner_owner_6"/>
+    </record>
+    <record id="building_corniche" model="real_estate.building">
+        <field name="name">Corniche Tower</field>
+        <field name="city">Alexandria</field>
+        <field name="street">Corniche Road 14</field>
+        <field name="floors" eval="12"/>
+        <field name="year_built" eval="2016"/>
+        <field name="manager_id" ref="agent_sara"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/building_1.jpg"/>
+        <field name="description">Twelve floors on the Corniche, two lifts, a shared roof terrace and parking in the basement.</field>
+    </record>
+    <record id="building_palm" model="real_estate.building">
+        <field name="name">Palm Residence</field>
+        <field name="city">Cairo</field>
+        <field name="street">Palm Street 7, New Cairo</field>
+        <field name="floors" eval="6"/>
+        <field name="year_built" eval="2020"/>
+        <field name="manager_id" ref="agent_nour"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/building_2.jpg"/>
+        <field name="description">Six floors around a private courtyard, with a garden and a small pool for the residents.</field>
+    </record>
+    <record id="partner_client_1" model="res.partner">
+        <field name="name">Omar Tarek</field>
+        <field name="phone">+20 111 900 0100</field>
+    </record>
+    <record id="partner_client_2" model="res.partner">
+        <field name="name">Layla Ibrahim</field>
+        <field name="phone">+20 111 900 0200</field>
+    </record>
+    <record id="partner_client_3" model="res.partner">
+        <field name="name">Hoda Samir</field>
+        <field name="phone">+20 111 900 0300</field>
+    </record>
+    <record id="partner_client_4" model="res.partner">
+        <field name="name">Tarek Nabil</field>
+        <field name="phone">+20 111 900 0400</field>
+    </record>
+    <record id="partner_client_5" model="res.partner">
+        <field name="name">Rania Mostafa</field>
+        <field name="phone">+20 111 900 0500</field>
+    </record>
+    <record id="partner_client_6" model="res.partner">
+        <field name="name">Sherif Adel</field>
+        <field name="phone">+20 111 900 0600</field>
+    </record>
+    <record id="property_corniche_3" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_1.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Sea view apartment, 3 bedrooms</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_mona"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="price" eval="2850000"/>
+        <field name="area" eval="168"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Corniche Road 14</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=12)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_sea'), ref('tag_parking')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_corniche"/>
+    </record>
+    <record id="property_corniche_5" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_2.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Corner apartment with a wide balcony</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_mona"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="price" eval="3200000"/>
+        <field name="area" eval="190"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Corniche Road 14</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=96)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_sea'), ref('tag_furnished')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_corniche"/>
+    </record>
+    <record id="property_palm_villa" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_3.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Standalone villa with a garden</field>
+        <field name="type_id" ref="type_villa"/>
+        <field name="owner_id" ref="owner_delta"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="price" eval="7400000"/>
+        <field name="area" eval="420"/>
+        <field name="city">Cairo</field>
+        <field name="street">Palm Street 7</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=34)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_garden'), ref('tag_parking')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_palm"/>
+    </record>
+    <record id="property_palm_office" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_4.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Office floor, open plan</field>
+        <field name="type_id" ref="type_office"/>
+        <field name="owner_id" ref="owner_hassan"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="price" eval="1950000"/>
+        <field name="area" eval="140"/>
+        <field name="city">Cairo</field>
+        <field name="street">Palm Street 7</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_central'), ref('tag_parking')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_palm"/>
+    </record>
+    <record id="property_palm_duplex" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_5.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Duplex with a roof terrace</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_delta"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="price" eval="4100000"/>
+        <field name="area" eval="260"/>
+        <field name="city">Cairo</field>
+        <field name="street">Palm Street 7</field>
+        <field name="state">reserved</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=58)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_new'), ref('tag_parking')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_palm"/>
+        <field name="final_price" eval="3950000"/>
+    </record>
+    <record id="property_corniche_studio" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_6.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Studio, ready to rent out</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_yasmin"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="price" eval="1150000"/>
+        <field name="area" eval="72"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Corniche Road 14</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=120)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_furnished')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="building_id" ref="building_corniche"/>
+    </record>
+    <record id="property_seaside_land" model="real_estate.property">
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_2.jpg"/>
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Plot facing the sea, 600 m2</field>
+        <field name="type_id" ref="type_land"/>
+        <field name="owner_id" ref="owner_nile"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="price" eval="2600000"/>
+        <field name="area" eval="600"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Al Montazah</field>
+        <field name="state">available</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=145)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_sea')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+    </record>
+    <record id="property_smouha_flat" model="real_estate.property">
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Family flat near the university</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_karim"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="price" eval="980000"/>
+        <field name="area" eval="110"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Smouha</field>
+        <field name="state">draft</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_central')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_1.jpg"/>
+    </record>
+    <record id="property_zayed_villa" model="real_estate.property">
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Villa with a pool</field>
+        <field name="type_id" ref="type_villa"/>
+        <field name="owner_id" ref="owner_nile"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="price" eval="8900000"/>
+        <field name="area" eval="520"/>
+        <field name="city">Giza</field>
+        <field name="street">Sheikh Zayed</field>
+        <field name="state">draft</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_garden'), ref('tag_new')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_3.jpg"/>
+    </record>
+    <record id="property_glim_flat" model="real_estate.property">
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Two bedroom flat, Glim</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_karim"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="price" eval="1420000"/>
+        <field name="area" eval="120"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Glim</field>
+        <field name="state">sold</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=110)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_parking')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_2.jpg"/>
+        <field name="final_price" eval="1380000"/>
+        <field name="date_sold" eval="(datetime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="property_zamalek_flat" model="real_estate.property">
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">Renovated flat in Zamalek</field>
+        <field name="type_id" ref="type_apartment"/>
+        <field name="owner_id" ref="owner_hassan"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="price" eval="5200000"/>
+        <field name="area" eval="175"/>
+        <field name="city">Cairo</field>
+        <field name="street">Zamalek</field>
+        <field name="state">sold</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=74)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_central'), ref('tag_furnished')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_4.jpg"/>
+        <field name="final_price" eval="5050000"/>
+        <field name="date_sold" eval="(datetime.today() - relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="property_miami_house" model="real_estate.property">
+        <field name="country_id" ref="base.eg"/>
+        <field name="name">House with a small garden</field>
+        <field name="type_id" ref="type_villa"/>
+        <field name="owner_id" ref="owner_yasmin"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="price" eval="3100000"/>
+        <field name="area" eval="240"/>
+        <field name="city">Alexandria</field>
+        <field name="street">Miami</field>
+        <field name="state">cancelled</field>
+        <field name="date_listed" eval="(datetime.today() - relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="tag_ids" eval="[(6, 0, [ref('tag_garden')])]"/>
+        <field name="condition">good</field>
+        <field name="garage" eval="True"/>
+        <field name="year_built" eval="2018"/>
+        <field name="image_1920" type="base64" file="real_estate/static/demo/property_5.jpg"/>
+    </record>
+    <record id="room_1" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Master bedroom</field>
+        <field name="area" eval="22"/>
+    </record>
+    <record id="room_2" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 2</field>
+        <field name="area" eval="16"/>
+    </record>
+    <record id="room_3" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 3</field>
+        <field name="area" eval="14"/>
+    </record>
+    <record id="room_4" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Main bathroom</field>
+        <field name="area" eval="8"/>
+    </record>
+    <record id="room_5" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">kitchen</field>
+        <field name="name">Kitchen</field>
+        <field name="area" eval="14"/>
+    </record>
+    <record id="room_6" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="room_type">living</field>
+        <field name="name">Living room</field>
+        <field name="area" eval="34"/>
+    </record>
+    <record id="room_7" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Master bedroom</field>
+        <field name="area" eval="26"/>
+    </record>
+    <record id="room_8" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 2</field>
+        <field name="area" eval="18"/>
+    </record>
+    <record id="room_9" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 3</field>
+        <field name="area" eval="15"/>
+    </record>
+    <record id="room_10" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Main bathroom</field>
+        <field name="area" eval="9"/>
+    </record>
+    <record id="room_11" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Guest bathroom</field>
+        <field name="area" eval="5"/>
+    </record>
+    <record id="room_12" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="room_type">living</field>
+        <field name="name">Living room</field>
+        <field name="area" eval="38"/>
+    </record>
+    <record id="room_13" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Master suite</field>
+        <field name="area" eval="32"/>
+    </record>
+    <record id="room_14" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 2</field>
+        <field name="area" eval="20"/>
+    </record>
+    <record id="room_15" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 3</field>
+        <field name="area" eval="18"/>
+    </record>
+    <record id="room_16" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 4</field>
+        <field name="area" eval="16"/>
+    </record>
+    <record id="room_17" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Main bathroom</field>
+        <field name="area" eval="12"/>
+    </record>
+    <record id="room_18" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">kitchen</field>
+        <field name="name">Kitchen</field>
+        <field name="area" eval="22"/>
+    </record>
+    <record id="room_19" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">living</field>
+        <field name="name">Living room</field>
+        <field name="area" eval="48"/>
+    </record>
+    <record id="room_20" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="room_type">garden</field>
+        <field name="name">Garden</field>
+        <field name="area" eval="120"/>
+    </record>
+    <record id="room_21" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_office"/>
+        <field name="room_type">other</field>
+        <field name="name">Open space</field>
+        <field name="area" eval="96"/>
+    </record>
+    <record id="room_22" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_office"/>
+        <field name="room_type">other</field>
+        <field name="name">Meeting room</field>
+        <field name="area" eval="18"/>
+    </record>
+    <record id="room_23" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_office"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Bathroom</field>
+        <field name="area" eval="6"/>
+    </record>
+    <record id="room_24" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Master bedroom</field>
+        <field name="area" eval="24"/>
+    </record>
+    <record id="room_25" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="room_type">bedroom</field>
+        <field name="name">Bedroom 2</field>
+        <field name="area" eval="18"/>
+    </record>
+    <record id="room_26" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Bathroom</field>
+        <field name="area" eval="9"/>
+    </record>
+    <record id="room_27" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="room_type">living</field>
+        <field name="name">Living room</field>
+        <field name="area" eval="36"/>
+    </record>
+    <record id="room_28" model="real_estate.property.room">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="room_type">balcony</field>
+        <field name="name">Roof terrace</field>
+        <field name="area" eval="40"/>
+    </record>
+    <record id="room_29" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_studio"/>
+        <field name="room_type">living</field>
+        <field name="name">Studio room</field>
+        <field name="area" eval="38"/>
+    </record>
+    <record id="room_30" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_studio"/>
+        <field name="room_type">bathroom</field>
+        <field name="name">Bathroom</field>
+        <field name="area" eval="6"/>
+    </record>
+    <record id="room_31" model="real_estate.property.room">
+        <field name="property_id" ref="property_corniche_studio"/>
+        <field name="room_type">kitchen</field>
+        <field name="name">Kitchenette</field>
+        <field name="area" eval="7"/>
+    </record>
+    <record id="visit_1" model="real_estate.visit">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="partner_id" ref="partner_client_1"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=0)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+        <field name="feedback">Wants to see the sea side in the morning.</field>
+    </record>
+    <record id="visit_2" model="real_estate.visit">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="partner_id" ref="partner_client_2"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=0)).replace(hour=11, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+        <field name="feedback">Second visit, bringing her husband.</field>
+    </record>
+    <record id="visit_3" model="real_estate.visit">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="partner_id" ref="partner_client_3"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=0)).replace(hour=14, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="visit_4" model="real_estate.visit">
+        <field name="property_id" ref="property_palm_office"/>
+        <field name="partner_id" ref="partner_client_4"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=1)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="visit_5" model="real_estate.visit">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="partner_id" ref="partner_client_5"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=1)).replace(hour=13, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+        <field name="feedback">Interested in the terrace.</field>
+    </record>
+    <record id="visit_6" model="real_estate.visit">
+        <field name="property_id" ref="property_smouha_flat"/>
+        <field name="partner_id" ref="partner_client_6"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=2)).replace(hour=10, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="visit_7" model="real_estate.visit">
+        <field name="property_id" ref="property_corniche_studio"/>
+        <field name="partner_id" ref="partner_client_2"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=3)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="visit_8" model="real_estate.visit">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="partner_id" ref="partner_client_4"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=-1)).replace(hour=9, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">done</field>
+        <field name="feedback">Liked the light, worried about the parking.</field>
+    </record>
+    <record id="visit_9" model="real_estate.visit">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="partner_id" ref="partner_client_1"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=-2)).replace(hour=12, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">done</field>
+        <field name="feedback">Asked for a price reduction.</field>
+    </record>
+    <record id="visit_10" model="real_estate.visit">
+        <field name="property_id" ref="property_zamalek_flat"/>
+        <field name="partner_id" ref="partner_client_3"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=-4)).replace(hour=8, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">done</field>
+        <field name="feedback">Made an offer the same day.</field>
+    </record>
+    <record id="visit_11" model="real_estate.visit">
+        <field name="property_id" ref="property_miami_house"/>
+        <field name="partner_id" ref="partner_client_5"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=-6)).replace(hour=14, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">no_show</field>
+    </record>
+    <record id="visit_12" model="real_estate.visit">
+        <field name="property_id" ref="property_seaside_land"/>
+        <field name="partner_id" ref="partner_client_6"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="date_start" eval="(datetime.now() + relativedelta(days=-8)).replace(hour=7, minute=0, second=0, microsecond=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="duration" eval="1"/>
+        <field name="state">cancelled</field>
+        <field name="feedback">Client postponed to next month.</field>
+    </record>
+    <record id="offer_1" model="real_estate.offer">
+        <field name="property_id" ref="property_palm_duplex"/>
+        <field name="partner_id" ref="partner_client_5"/>
+        <field name="agent_id" ref="agent_amr"/>
+        <field name="amount" eval="3950000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="7"/>
+        <field name="state">accepted</field>
+    </record>
+    <record id="offer_2" model="real_estate.offer">
+        <field name="property_id" ref="property_corniche_3"/>
+        <field name="partner_id" ref="partner_client_1"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="amount" eval="2700000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="7"/>
+        <field name="state">sent</field>
+    </record>
+    <record id="offer_3" model="real_estate.offer">
+        <field name="property_id" ref="property_palm_villa"/>
+        <field name="partner_id" ref="partner_client_2"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="amount" eval="7100000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="5"/>
+        <field name="state">sent</field>
+    </record>
+    <record id="offer_4" model="real_estate.offer">
+        <field name="property_id" ref="property_palm_office"/>
+        <field name="partner_id" ref="partner_client_4"/>
+        <field name="agent_id" ref="agent_nour"/>
+        <field name="amount" eval="1850000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="7"/>
+        <field name="state">draft</field>
+    </record>
+    <record id="offer_5" model="real_estate.offer">
+        <field name="property_id" ref="property_corniche_5"/>
+        <field name="partner_id" ref="partner_client_3"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="amount" eval="3050000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=-9)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="7"/>
+        <field name="state">refused</field>
+    </record>
+    <record id="offer_6" model="real_estate.offer">
+        <field name="property_id" ref="property_seaside_land"/>
+        <field name="partner_id" ref="partner_client_6"/>
+        <field name="agent_id" ref="agent_sara"/>
+        <field name="amount" eval="2450000"/>
+        <field name="date" eval="(datetime.today() - relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="validity_days" eval="10"/>
+        <field name="state">expired</field>
+    </record>
+    <record id="dashboard_main" model="real_estate.dashboard">
+        <field name="name">Dashboard</field>
+    </record>
+    </data>
+</odoo>

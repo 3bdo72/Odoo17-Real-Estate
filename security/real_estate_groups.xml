@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="module_category_real_estate" model="ir.module.category">
+        <field name="name">Real Estate</field>
+        <field name="description">Roles used by the real estate application</field>
+        <field name="sequence">31</field>
+    </record>
+
+    <record id="group_real_estate_agent" model="res.groups">
+        <field name="name">Agent</field>
+        <field name="category_id" ref="module_category_real_estate"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_real_estate_senior" model="res.groups">
+        <field name="name">Senior Agent</field>
+        <field name="category_id" ref="module_category_real_estate"/>
+        <field name="implied_ids" eval="[(4, ref('group_real_estate_agent'))]"/>
+    </record>
+
+    <record id="group_real_estate_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_real_estate"/>
+        <field name="implied_ids" eval="[(4, ref('group_real_estate_senior'))]"/>
+    </record>
+
+    <!-- The administrator gets the manager role on install, otherwise a fresh
+         database has the app installed and nobody able to open it. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="groups_id" eval="[(4, ref('group_real_estate_manager'))]"/>
+    </record>
+</odoo>

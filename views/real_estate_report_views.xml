@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_property_graph" model="ir.ui.view">
+        <field name="name">real_estate.property.graph</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <graph string="Listings" type="bar" sample="1">
+                <field name="type_id"/>
+                <field name="state"/>
+                <field name="price" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_real_estate_property_pivot" model="ir.ui.view">
+        <field name="name">real_estate.property.pivot</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <pivot string="Listings" sample="1">
+                <field name="agent_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="price" type="measure"/>
+                <field name="area" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_real_estate_property_report" model="ir.actions.act_window">
+        <field name="name">Listings analysis</field>
+        <field name="res_model">real_estate.property</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_group_state': 1}</field>
+    </record>
+
+    <record id="view_real_estate_visit_graph" model="ir.ui.view">
+        <field name="name">real_estate.visit.graph</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <graph string="Visits" type="bar" sample="1">
+                <field name="agent_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_real_estate_visit_pivot" model="ir.ui.view">
+        <field name="name">real_estate.visit.pivot</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <pivot string="Visits" sample="1">
+                <field name="agent_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_real_estate_visit_report" model="ir.actions.act_window">
+        <field name="name">Visits analysis</field>
+        <field name="res_model">real_estate.visit</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+</odoo>

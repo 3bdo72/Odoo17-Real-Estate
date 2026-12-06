@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Kanban -->
+    <record id="view_real_estate_property_kanban" model="ir.ui.view">
+        <field name="name">real_estate.property.kanban</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_real_estate"
+                    sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="price"/>
+                <field name="currency_id"/>
+                <field name="city"/>
+                <field name="state"/>
+                <field name="is_late"/>
+                <field name="agent_id"/>
+                <field name="type_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_re_property_card">
+                            <div class="o_re_property_media">
+                                <field name="image_1920" widget="image"
+                                       class="o_re_property_image"/>
+                            </div>
+                            <div class="o_re_property_body">
+                                <div class="o_re_property_title">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="o_re_property_ref text-muted">
+                                    <field name="ref"/>
+                                </div>
+                                <div class="o_re_property_price">
+                                    <field name="price" widget="monetary"/>
+                                </div>
+                                <div class="o_re_property_meta">
+                                    <span class="badge rounded-pill text-bg-light">
+                                        <field name="type_id"/>
+                                    </span>
+                                    <span t-if="record.city.raw_value"
+                                          class="o_re_property_city">
+                                        <i class="fa fa-map-marker" role="img"
+                                           aria-label="City" title="City"/>
+                                        <field name="city"/>
+                                    </span>
+                                </div>
+                                <div class="o_re_property_footer">
+                                    <span class="o_re_property_agent">
+                                        <field name="agent_id"/>
+                                    </span>
+                                    <span t-if="record.is_late.raw_value"
+                                          class="o_re_late_badge">
+                                        On the market too long
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_real_estate_property_tree" model="ir.ui.view">
+        <field name="name">real_estate.property.tree</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="is_late" decoration-muted="state in ('sold', 'cancelled')">
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="city"/>
+                <field name="area" sum="Total area"/>
+                <field name="bedrooms"/>
+                <field name="price" widget="monetary" sum="Asking price"/>
+                <field name="final_price" widget="monetary" sum="Sold for"/>
+                <field name="agent_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-warning="state == 'reserved'"
+                       decoration-info="state == 'draft'"
+                       decoration-danger="state == 'cancelled'"/>
+                <field name="days_on_market"/>
+                <field name="is_late" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_real_estate_property_form" model="ir.ui.view">
+        <field name="name">real_estate.property.form</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <form string="Property">
+                <header>
+                    <button name="action_mark_available" type="object"
+                            string="Publish" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reserve" type="object" string="Reserve"
+                            invisible="state not in ('draft', 'available')"/>
+                    <button name="action_sell" type="object" string="Sell"
+                            class="btn-primary"
+                            invisible="state not in ('available', 'reserved')"/>
+                    <button name="action_schedule_visit" type="object"
+                            string="Schedule a visit"
+                            invisible="state in ('sold', 'cancelled')"/>
+                    <button name="action_change_state" type="object"
+                            string="Change status"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('sold', 'cancelled')"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Back to draft"
+                            invisible="state not in ('sold', 'cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,available,reserved,sold"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_visits" type="object"
+                                class="oe_stat_button" icon="fa-calendar">
+                            <field name="visit_count" widget="statinfo"
+                                   string="Visits"/>
+                        </button>
+                        <button name="action_open_offers" type="object"
+                                class="oe_stat_button" icon="fa-handshake-o">
+                            <field name="offer_count" widget="statinfo"
+                                   string="Offers"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Sold" bg_color="text-bg-success"
+                            invisible="state != 'sold'"/>
+                    <widget name="web_ribbon" title="Reserved"
+                            bg_color="text-bg-warning"
+                            invisible="state != 'reserved'"/>
+                    <widget name="web_ribbon" title="Cancelled"
+                            bg_color="text-bg-secondary"
+                            invisible="state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" string="Title"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Sea view apartment"/>
+                        </h1>
+                        <h4 class="text-muted">
+                            <field name="ref" readonly="1"/>
+                        </h4>
+                    </div>
+                    <group>
+                        <group name="left" string="Listing">
+                            <field name="type_id"
+                                   options="{'no_create': True}"/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                            <field name="building_id"/>
+                            <field name="owner_id"/>
+                            <field name="owner_phone" widget="phone"/>
+                            <field name="agent_id"/>
+                            <field name="date_listed"/>
+                            <field name="days_on_market"/>
+                            <field name="is_late" widget="boolean_toggle"
+                                   readonly="1"/>
+                        </group>
+                        <group name="right" string="Price">
+                            <field name="price" widget="monetary"/>
+                            <field name="final_price" widget="monetary"
+                                   invisible="state not in ('reserved', 'sold')"/>
+                            <field name="difference" widget="monetary"
+                                   invisible="state != 'sold'"/>
+                            <field name="price_per_sqm" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_sold" invisible="state != 'sold'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Address">
+                            <field name="street" placeholder="Street..."/>
+                            <field name="city"/>
+                            <field name="zip"/>
+                            <field name="country_id"/>
+                            <field name="floor"/>
+                            <field name="orientation"/>
+                        </group>
+                        <group string="Surface">
+                            <field name="area"/>
+                            <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                            <field name="garage"/>
+                            <field name="garden"/>
+                            <field name="garden_area"
+                                   invisible="not garden"/>
+                            <field name="year_built" options="{'format': false}"/>
+                            <field name="condition"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"
+                                   placeholder="What makes this property worth a visit?"/>
+                        </page>
+                        <page string="Rooms" name="rooms">
+                            <field name="room_ids">
+                                <tree editable="bottom">
+                                    <field name="room_type"/>
+                                    <field name="name"/>
+                                    <field name="area" sum="Total area"/>
+                                    <field name="floor"/>
+                                    <field name="description"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Visits" name="visits">
+                            <field name="visit_ids" readonly="1">
+                                <tree>
+                                    <field name="date_start"/>
+                                    <field name="partner_id"/>
+                                    <field name="agent_id"/>
+                                    <field name="duration"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Offers" name="offers">
+                            <field name="offer_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="date"/>
+                                    <field name="expiry_date"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search -->
+    <record id="view_real_estate_property_search" model="ir.ui.view">
+        <field name="name">real_estate.property.search</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="owner_id"/>
+                <field name="agent_id"/>
+                <field name="city"/>
+                <filter name="filter_available" string="Available"
+                        domain="[('state', '=', 'available')]"/>
+                <filter name="filter_reserved" string="Reserved"
+                        domain="[('state', '=', 'reserved')]"/>
+                <filter name="filter_sold" string="Sold"
+                        domain="[('state', '=', 'sold')]"/>
+                <separator/>
+                <filter name="filter_late" string="On the market too long"
+                        domain="[('is_late', '=', True)]"/>
+                <filter name="filter_mine" string="My listings"
+                        domain="[('agent_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Type"
+                            context="{'group_by': 'type_id'}"/>
+                    <filter name="group_agent" string="Agent"
+                            context="{'group_by': 'agent_id'}"/>
+                    <filter name="group_building" string="Building"
+                            context="{'group_by': 'building_id'}"/>
+                    <filter name="group_city" string="City"
+                            context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_real_estate_property" model="ir.actions.act_window">
+        <field name="name">Listings</field>
+        <field name="res_model">real_estate.property</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_real_estate_property_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first listing</p>
+            <p>A listing carries the property, its rooms, its owner and the
+               agent who shows it. Publish it to put it on the market.</p>
+        </field>
+    </record>
+
+    <record id="action_real_estate_property_all" model="ir.actions.act_window">
+        <field name="name">All listings</field>
+        <field name="res_model">real_estate.property</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+</odoo>

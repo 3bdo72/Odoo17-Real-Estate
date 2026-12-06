@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_report_property_sheet" model="ir.actions.report">
+        <field name="name">Property sheet</field>
+        <field name="model">real_estate.property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">real_estate.report_property_sheet</field>
+        <field name="report_file">real_estate.report_property_sheet</field>
+        <field name="print_report_name">'Property sheet - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_real_estate_property"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <template id="report_property_sheet_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.owner_id.partner_id.lang)"/>
+            <div class="page">
+                <h2 class="o_re_report_title">
+                    <span t-field="o.name"/>
+                </h2>
+                <div class="row mt-2 mb-4">
+                    <div class="col-6">
+                        <strong>Reference:</strong>
+                        <span t-field="o.ref"/>
+                        <br/>
+                        <strong>Status:</strong>
+                        <span t-field="o.state"/>
+                        <br/>
+                        <strong>Type:</strong>
+                        <span t-field="o.type_id"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Agent:</strong>
+                        <span t-field="o.agent_id"/>
+                        <br/>
+                        <strong>Listed on:</strong>
+                        <span t-field="o.date_listed"/>
+                        <br/>
+                        <strong>Days on market:</strong>
+                        <span t-field="o.days_on_market"/>
+                    </div>
+                </div>
+
+                <table class="table table-sm o_re_report_table">
+                    <tbody>
+                        <tr>
+                            <th>Owner</th>
+                            <td><span t-field="o.owner_id"/></td>
+                            <th>Phone</th>
+                            <td><span t-field="o.owner_phone"/></td>
+                        </tr>
+                        <tr>
+                            <th>Address</th>
+                            <td>
+                                <span t-field="o.street"/>
+                                <span t-if="o.street">, </span>
+                                <span t-field="o.city"/>
+                            </td>
+                            <th>Floor</th>
+                            <td><span t-field="o.floor"/></td>
+                        </tr>
+                        <tr>
+                            <th>Area</th>
+                            <td><span t-field="o.area"/> m2</td>
+                            <th>Bedrooms / bathrooms</th>
+                            <td>
+                                <span t-field="o.bedrooms"/> /
+                                <span t-field="o.bathrooms"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Asking price</th>
+                            <td><span t-field="o.price"
+                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                            <th>Price per m2</th>
+                            <td><span t-field="o.price_per_sqm"
+                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 class="mt-4">Rooms</h4>
+                <table class="table table-sm o_re_report_table">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Name</th>
+                            <th class="text-end">Area (m2)</th>
+                            <th>Floor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.room_ids" t-as="room">
+                            <td><span t-field="room.room_type"/></td>
+                            <td><span t-field="room.name"/></td>
+                            <td class="text-end"><span t-field="room.area"/></td>
+                            <td><span t-field="room.floor"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 class="mt-4">Offers</h4>
+                <table class="table table-sm o_re_report_table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Client</th>
+                            <th class="text-end">Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.offer_ids" t-as="offer">
+                            <td><span t-field="offer.name"/></td>
+                            <td><span t-field="offer.partner_id"/></td>
+                            <td class="text-end">
+                                <span t-field="offer.amount"
+                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                            </td>
+                            <td><span t-field="offer.date"/></td>
+                            <td><span t-field="offer.state"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div t-if="o.description" class="mt-4">
+                    <h4>Description</h4>
+                    <div t-field="o.description"/>
+                </div>
+
+                <p class="o_re_report_footer text-muted mt-4">
+                    This sheet is a listing summary produced by the agency. It is
+                    not a contract and does not bind either side.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_property_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="real_estate.report_property_sheet_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_dashboard_form" model="ir.ui.view">
+        <field name="name">real_estate.dashboard.form</field>
+        <field name="model">real_estate.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="o_re_dashboard">
+                        <h3 class="o_re_dashboard_title">Agency overview</h3>
+                        <p class="o_re_dashboard_subtitle">
+                            Live numbers for the listings, the visits and the
+                            offers of this company. Every card opens its list.
+                        </p>
+                        <div class="o_re_kpi_grid">
+                            <div class="o_re_kpi o_re_kpi_primary">
+                                <field name="available_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_available"
+                                        class="o_re_kpi_button">Available listings</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_warning">
+                                <field name="reserved_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_reserved"
+                                        class="o_re_kpi_button">Reserved</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_success">
+                                <field name="sold_month_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_sold_month"
+                                        class="o_re_kpi_button">Sold this month</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_success">
+                                <field name="sold_month_value" readonly="1"
+                                       widget="monetary" class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_sold_month"
+                                        class="o_re_kpi_button">Sales this month</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_info">
+                                <field name="new_listing_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_new_listings"
+                                        class="o_re_kpi_button">New listings this month</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_info">
+                                <field name="visits_today_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_visits_today"
+                                        class="o_re_kpi_button">Visits today</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_neutral">
+                                <field name="offers_pending_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_offers_pending"
+                                        class="o_re_kpi_button">Offers waiting</button>
+                            </div>
+                            <div class="o_re_kpi o_re_kpi_danger">
+                                <field name="late_count" readonly="1"
+                                       class="o_re_kpi_value"/>
+                                <button type="object" name="action_open_late"
+                                        class="o_re_kpi_button">On the market too long</button>
+                            </div>
+                        </div>
+                        <div class="o_re_dashboard_columns">
+                            <div class="o_re_dashboard_panel">
+                                <h4>Visits today</h4>
+                                <field name="today_visit_ids" readonly="1">
+                                    <tree create="false" delete="false">
+                                        <field name="date_start"/>
+                                        <field name="property_id"/>
+                                        <field name="partner_id"/>
+                                        <field name="agent_id"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </div>
+                            <div class="o_re_dashboard_panel">
+                                <h4>Offers waiting</h4>
+                                <field name="pending_offer_ids" readonly="1">
+                                    <tree create="false" delete="false">
+                                        <field name="property_id"/>
+                                        <field name="partner_id"/>
+                                        <field name="amount" widget="monetary"/>
+                                        <field name="expiry_date"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </div>
+                        <div class="o_re_dashboard_panel o_re_dashboard_panel_wide">
+                            <h4>Listings on the market for too long</h4>
+                            <field name="late_property_ids" readonly="1">
+                                <tree create="false" delete="false">
+                                    <field name="ref"/>
+                                    <field name="name"/>
+                                    <field name="city"/>
+                                    <field name="price" widget="monetary"/>
+                                    <field name="days_on_market"/>
+                                    <field name="agent_id"/>
+                                </tree>
+                            </field>
+                        </div>
+                        <div class="o_re_dashboard_footer">
+                            <span>Average days on market:</span>
+                            <field name="avg_days_on_market" readonly="1"/>
+                            <span>days</span>
+                        </div>
+                        <field name="company_id" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_real_estate_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">real_estate.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="dashboard_main"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_property_type_tree" model="ir.ui.view">
+        <field name="name">real_estate.property.type.tree</field>
+        <field name="model">real_estate.property.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="property_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_real_estate_property_type" model="ir.actions.act_window">
+        <field name="name">Property Types</field>
+        <field name="res_model">real_estate.property.type</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

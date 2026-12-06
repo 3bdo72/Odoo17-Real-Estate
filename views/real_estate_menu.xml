@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <menuitem id="real_estate_menu_root" name="Real Estate" sequence="15"
+              web_icon="real_estate,static/description/icon.png"/>
+
+    <menuitem id="real_estate_menu_dashboard" name="Dashboard" sequence="1"
+              parent="real_estate_menu_root"
+              action="action_real_estate_dashboard"/>
+
+    <menuitem id="real_estate_menu_properties" name="Listings" sequence="10"
+              parent="real_estate_menu_root"
+              action="action_real_estate_property"/>
+
+    <menuitem id="real_estate_menu_visits" name="Visits" sequence="20"
+              parent="real_estate_menu_root"
+              action="action_real_estate_visit"/>
+
+    <menuitem id="real_estate_menu_offers" name="Offers" sequence="30"
+              parent="real_estate_menu_root"
+              action="action_real_estate_offer"/>
+
+    <menuitem id="real_estate_menu_reporting" name="Reporting" sequence="40"
+              parent="real_estate_menu_root"/>
+
+    <menuitem id="real_estate_menu_report_properties" name="Listings" sequence="10"
+              parent="real_estate_menu_reporting"
+              action="action_real_estate_property_report"/>
+
+    <menuitem id="real_estate_menu_report_visits" name="Visits" sequence="20"
+              parent="real_estate_menu_reporting"
+              action="action_real_estate_visit_report"/>
+
+    <menuitem id="real_estate_menu_owners" name="Owners" sequence="50"
+              parent="real_estate_menu_root"
+              action="action_real_estate_owner"/>
+
+    <menuitem id="real_estate_menu_agents" name="Agents" sequence="60"
+              parent="real_estate_menu_root"
+              action="action_real_estate_agent"/>
+
+    <menuitem id="real_estate_menu_config" name="Configuration" sequence="90"
+              parent="real_estate_menu_root"
+              groups="real_estate.group_real_estate_manager"/>
+
+    <menuitem id="real_estate_menu_buildings" name="Buildings" sequence="10"
+              parent="real_estate_menu_config"
+              action="action_real_estate_building"/>
+
+    <menuitem id="real_estate_menu_types" name="Property Types" sequence="20"
+              parent="real_estate_menu_config"
+              action="action_real_estate_property_type"/>
+
+    <menuitem id="real_estate_menu_tags" name="Tags" sequence="30"
+              parent="real_estate_menu_config"
+              action="action_real_estate_tag"/>
+
+    <menuitem id="real_estate_menu_settings" name="Settings" sequence="90"
+              parent="real_estate_menu_config"
+              action="action_real_estate_config_settings"/>
+</odoo>

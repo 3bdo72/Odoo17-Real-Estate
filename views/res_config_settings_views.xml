@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_config_settings" model="ir.ui.view">
+        <field name="name">real_estate.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Real Estate Settings">
+                <div class="app_settings_block" data-string="Real Estate"
+                     string="Real Estate" data-key="real_estate">
+                    <h2>Real Estate</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="property_late_days"/>
+                                <div class="text-muted">
+                                    A listing on the market for longer than this
+                                    is flagged and the agent gets an activity.
+                                </div>
+                                <div class="content-group mt8">
+                                    <field name="property_late_days"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <label for="property_offer_validity_days"/>
+                                <div class="text-muted">
+                                    Default number of days a new offer stays valid.
+                                </div>
+                                <div class="content-group mt8">
+                                    <field name="property_offer_validity_days"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer>
+                    <button name="execute" string="Save" type="object"
+                            class="btn-primary" data-hotkey="s"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_real_estate_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_real_estate_config_settings"/>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'real_estate'}</field>
+    </record>
+</odoo>

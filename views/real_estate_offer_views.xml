@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_offer_tree" model="ir.ui.view">
+        <field name="name">real_estate.offer.tree</field>
+        <field name="model">real_estate.offer</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state in ('refused', 'expired')"
+                  decoration-success="state == 'accepted'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="amount" widget="monetary" sum="Total offered"/>
+                <field name="expiry_date"/>
+                <field name="agent_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'sent'"
+                       decoration-success="state == 'accepted'"
+                       decoration-danger="state in ('refused', 'expired')"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_real_estate_offer_form" model="ir.ui.view">
+        <field name="name">real_estate.offer.form</field>
+        <field name="model">real_estate.offer</field>
+        <field name="arch" type="xml">
+            <form string="Offer">
+                <header>
+                    <button name="action_send" type="object" string="Send"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_accept" type="object" string="Accept"
+                            class="btn-primary"
+                            invisible="state not in ('draft', 'sent')"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            invisible="state not in ('draft', 'sent')"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Back to draft"
+                            invisible="state in ('draft', 'accepted')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,accepted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Offer">
+                            <field name="property_id"/>
+                            <field name="partner_id"/>
+                            <field name="agent_id"/>
+                            <field name="amount" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Validity">
+                            <field name="date"/>
+                            <field name="validity_days"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                    <group string="Note">
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_real_estate_offer_search" model="ir.ui.view">
+        <field name="name">real_estate.offer.search</field>
+        <field name="model">real_estate.offer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="agent_id"/>
+                <filter name="filter_waiting" string="Waiting for an answer"
+                        domain="[('state', 'in', ('draft', 'sent'))]"/>
+                <filter name="filter_accepted" string="Accepted"
+                        domain="[('state', '=', 'accepted')]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_agent" string="Agent"
+                            context="{'group_by': 'agent_id'}"/>
+                    <filter name="group_property" string="Property"
+                            context="{'group_by': 'property_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_real_estate_offer" model="ir.actions.act_window">
+        <field name="name">Offers</field>
+        <field name="res_model">real_estate.offer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_real_estate_offer_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record the first offer</p>
+            <p>An offer holds the amount a client proposes. Accepting it
+               reserves the property; an unanswered offer expires by itself.</p>
+        </field>
+    </record>
+</odoo>

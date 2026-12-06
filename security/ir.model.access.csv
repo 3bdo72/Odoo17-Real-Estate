@@ -1,0 +1,27 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_property_agent,real_estate.property agent,model_real_estate_property,group_real_estate_agent,1,1,1,0
+access_property_senior,real_estate.property senior,model_real_estate_property,group_real_estate_senior,1,1,1,0
+access_property_manager,real_estate.property manager,model_real_estate_property,group_real_estate_manager,1,1,1,1
+access_room_agent,real_estate.property.room agent,model_real_estate_property_room,group_real_estate_agent,1,1,1,1
+access_room_manager,real_estate.property.room manager,model_real_estate_property_room,group_real_estate_manager,1,1,1,1
+access_building_agent,real_estate.building agent,model_real_estate_building,group_real_estate_agent,1,0,0,0
+access_building_senior,real_estate.building senior,model_real_estate_building,group_real_estate_senior,1,1,1,0
+access_building_manager,real_estate.building manager,model_real_estate_building,group_real_estate_manager,1,1,1,1
+access_owner_agent,real_estate.owner agent,model_real_estate_owner,group_real_estate_agent,1,1,1,0
+access_owner_manager,real_estate.owner manager,model_real_estate_owner,group_real_estate_manager,1,1,1,1
+access_agent_agent,real_estate.agent agent,model_real_estate_agent,group_real_estate_agent,1,0,0,0
+access_agent_manager,real_estate.agent manager,model_real_estate_agent,group_real_estate_manager,1,1,1,1
+access_tag_agent,real_estate.tag agent,model_real_estate_tag,group_real_estate_agent,1,0,0,0
+access_tag_senior,real_estate.tag senior,model_real_estate_tag,group_real_estate_senior,1,1,1,0
+access_tag_manager,real_estate.tag manager,model_real_estate_tag,group_real_estate_manager,1,1,1,1
+access_type_agent,real_estate.property.type agent,model_real_estate_property_type,group_real_estate_agent,1,0,0,0
+access_type_senior,real_estate.property.type senior,model_real_estate_property_type,group_real_estate_senior,1,1,1,0
+access_type_manager,real_estate.property.type manager,model_real_estate_property_type,group_real_estate_manager,1,1,1,1
+access_visit_agent,real_estate.visit agent,model_real_estate_visit,group_real_estate_agent,1,1,1,1
+access_visit_manager,real_estate.visit manager,model_real_estate_visit,group_real_estate_manager,1,1,1,1
+access_offer_agent,real_estate.offer agent,model_real_estate_offer,group_real_estate_agent,1,1,1,1
+access_offer_manager,real_estate.offer manager,model_real_estate_offer,group_real_estate_manager,1,1,1,1
+access_dashboard_agent,real_estate.dashboard agent,model_real_estate_dashboard,group_real_estate_agent,1,1,1,1
+access_dashboard_manager,real_estate.dashboard manager,model_real_estate_dashboard,group_real_estate_manager,1,1,1,1
+access_change_state_wizard,real_estate.change.state.wizard,model_real_estate_change_state_wizard,group_real_estate_agent,1,1,1,1
+access_schedule_visit_wizard,real_estate.schedule.visit.wizard,model_real_estate_schedule_visit_wizard,group_real_estate_agent,1,1,1,1

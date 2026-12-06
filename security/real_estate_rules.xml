@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- One rule per model carrying a company, so a user only sees the real
+         estate data of the companies they are allowed to work in. -->
+    <record id="rule_real_estate_property" model="ir.rule">
+        <field name="name">Property: multi company</field>
+        <field name="model_id" ref="model_real_estate_property"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_property_room" model="ir.rule">
+        <field name="name">Property room: multi company</field>
+        <field name="model_id" ref="model_real_estate_property_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_building" model="ir.rule">
+        <field name="name">Building: multi company</field>
+        <field name="model_id" ref="model_real_estate_building"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_owner" model="ir.rule">
+        <field name="name">Owner: multi company</field>
+        <field name="model_id" ref="model_real_estate_owner"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_agent" model="ir.rule">
+        <field name="name">Agent: multi company</field>
+        <field name="model_id" ref="model_real_estate_agent"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_visit" model="ir.rule">
+        <field name="name">Visit: multi company</field>
+        <field name="model_id" ref="model_real_estate_visit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_offer" model="ir.rule">
+        <field name="name">Offer: multi company</field>
+        <field name="model_id" ref="model_real_estate_offer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_real_estate_dashboard" model="ir.rule">
+        <field name="name">Dashboard: multi company</field>
+        <field name="model_id" ref="model_real_estate_dashboard"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

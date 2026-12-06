@@ -1,0 +1,243 @@
+// Real Estate - backend styling.
+// Warm, property-agency palette scoped to the real estate views so the rest of
+// the Odoo backend keeps its own look.
+
+$re-ink: #1f2430;
+$re-ink-soft: #333b4b;
+$re-accent: #b8814a;
+$re-accent-soft: #f2e6d8;
+$re-primary: #2f6f8f;
+$re-warn: #d99b3c;
+$re-danger: #c05555;
+$re-success: #3f8f6b;
+$re-info: #4a90b8;
+$re-surface: #ffffff;
+$re-line: #e4e7ec;
+
+// ------------------------------------------------------------- kanban cards
+.o_kanban_real_estate .o_kanban_renderer {
+    background-color: #f7f5f2;
+}
+
+.o_re_property_card {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid $re-line;
+    background: $re-surface;
+    box-shadow: 0 1px 2px rgba(31, 36, 48, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    &:hover {
+        box-shadow: 0 8px 20px rgba(31, 36, 48, .12);
+        transform: translateY(-1px);
+    }
+
+    .o_re_property_media {
+        flex: 0 0 96px;
+
+        .o_re_property_image,
+        img {
+            width: 96px;
+            height: 96px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: $re-accent-soft;
+        }
+    }
+
+    .o_re_property_body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_re_property_title {
+        font-size: 14px;
+        color: $re-ink;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_re_property_ref {
+        font-size: 11px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .o_re_property_price {
+        font-size: 15px;
+        font-weight: 600;
+        color: $re-primary;
+        margin: 2px 0 6px;
+    }
+
+    .o_re_property_meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: $re-ink-soft;
+
+        .badge {
+            background: $re-accent-soft;
+            color: $re-ink;
+            font-weight: 500;
+        }
+    }
+
+    .o_re_property_footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 6px;
+        font-size: 11px;
+        color: $re-ink-soft;
+    }
+
+    .o_re_late_badge {
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: rgba(192, 85, 85, .12);
+        color: $re-danger;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+// ---------------------------------------------------------------- dashboard
+.o_re_dashboard {
+    padding: 4px 2px 24px;
+
+    .o_re_dashboard_title {
+        font-size: 22px;
+        font-weight: 600;
+        color: $re-ink;
+        margin-bottom: 2px;
+    }
+
+    .o_re_dashboard_subtitle {
+        color: #6b7280;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+}
+
+.o_re_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.o_re_kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: $re-surface;
+    border: 1px solid $re-line;
+    border-left: 4px solid $re-ink-soft;
+    box-shadow: 0 1px 2px rgba(31, 36, 48, .05);
+
+    .o_re_kpi_value {
+        font-size: 24px;
+        font-weight: 700;
+        color: $re-ink;
+        line-height: 1.1;
+        width: auto;
+
+        .o_field_widget {
+            font-size: 24px;
+            font-weight: 700;
+            color: $re-ink;
+        }
+    }
+
+    .o_re_kpi_button {
+        align-self: flex-start;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 12px;
+        color: #6b7280;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            color: $re-primary;
+            text-decoration: underline;
+        }
+    }
+
+    &.o_re_kpi_primary { border-left-color: $re-primary; }
+    &.o_re_kpi_success { border-left-color: $re-success; }
+    &.o_re_kpi_warning { border-left-color: $re-warn; }
+    &.o_re_kpi_danger { border-left-color: $re-danger; }
+    &.o_re_kpi_info { border-left-color: $re-info; }
+    &.o_re_kpi_neutral { border-left-color: $re-accent; }
+}
+
+.o_re_dashboard_columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+
+    @media (max-width: 1100px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_re_dashboard_panel {
+    background: $re-surface;
+    border: 1px solid $re-line;
+    border-radius: 12px;
+    padding: 12px 14px 6px;
+    margin-bottom: 14px;
+
+    h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: $re-ink;
+        margin-bottom: 8px;
+    }
+
+    .o_list_renderer {
+        font-size: 12px;
+    }
+}
+
+.o_re_dashboard_panel_wide {
+    width: 100%;
+}
+
+.o_re_dashboard_footer {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    color: #6b7280;
+    padding: 4px 2px;
+}
+
+// ------------------------------------------------------------------- report
+.o_re_report_title {
+    color: $re-ink;
+    border-bottom: 2px solid $re-accent;
+    padding-bottom: 6px;
+}
+
+.o_re_report_table {
+    th {
+        width: 22%;
+        color: $re-ink-soft;
+        font-weight: 600;
+    }
+}
+
+.o_re_report_footer {
+    font-size: 11px;
+}

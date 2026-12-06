@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_real_estate_visit_calendar" model="ir.ui.view">
+        <field name="name">real_estate.visit.calendar</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <calendar string="Visits" date_start="date_start" date_stop="date_stop"
+                      color="agent_id" mode="week" quick_create="false">
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="agent_id"/>
+                <field name="state" widget="badge"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_real_estate_visit_tree" model="ir.ui.view">
+        <field name="name">real_estate.visit.tree</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state in ('cancelled', 'no_show')"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="agent_id"/>
+                <field name="duration"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'planned'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state in ('cancelled', 'no_show')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_real_estate_visit_form" model="ir.ui.view">
+        <field name="name">real_estate.visit.form</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <form string="Visit">
+                <header>
+                    <button name="action_done" type="object" string="Mark done"
+                            class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_no_show" type="object" string="No show"
+                            invisible="state != 'planned'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state != 'planned'"/>
+                    <button name="action_reset_to_planned" type="object"
+                            string="Reset to planned"
+                            invisible="state == 'planned'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="planned,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Visit">
+                            <field name="property_id"/>
+                            <field name="partner_id"/>
+                            <field name="agent_id"/>
+                            <field name="city"/>
+                        </group>
+                        <group string="When">
+                            <field name="date_start"/>
+                            <field name="duration"/>
+                            <field name="date_stop"/>
+                        </group>
+                    </group>
+                    <group string="Feedback">
+                        <field name="feedback" nolabel="1"
+                               placeholder="What did the client say?"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_real_estate_visit_search" model="ir.ui.view">
+        <field name="name">real_estate.visit.search</field>
+        <field name="model">real_estate.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="agent_id"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date_start', '&gt;=', context_today().strftime('%Y-%m-%d')), ('date_start', '&lt;', (context_today() + relativedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_planned" string="Planned"
+                        domain="[('state', '=', 'planned')]"/>
+                <filter name="filter_mine" string="My visits"
+                        domain="[('agent_id.user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_agent" string="Agent"
+                            context="{'group_by': 'agent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_real_estate_visit" model="ir.actions.act_window">
+        <field name="name">Visits</field>
+        <field name="res_model">real_estate.visit</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="search_view_id" ref="view_real_estate_visit_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Plan the first visit</p>
+            <p>A visit books a client on a listing with an agent. The calendar
+               colours every visit by the agent who runs it.</p>
+        </field>
+    </record>
+</odoo>
